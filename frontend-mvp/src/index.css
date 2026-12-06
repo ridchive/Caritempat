@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  /* === BRAND & ACCENT TOKENS (Ubah di sini untuk ganti tema) === */
+  --color-primary: #4361ee;
+  --color-primary-hover: #3451d1;
+  --color-primary-soft: #eef2ff;
+  --color-primary-border: #c7d2fe;
+
+  --color-ink: #1b2240;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
+  --color-wa: #3fc858;
+  --color-wa-hover: #32b24a;
+
+  --color-badge-category: #d95d82;
+  --color-gold-start: #f9efc8;
+  --color-gold-end: #f4e2a8;
+  --color-gold-ink: #5a4310;
+
+  --color-bg-page: #f8f9fc;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f1f5f9;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+
+  --font-sans: 'Figtree', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-bg-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Custom utility helpers backed by CSS tokens */
+.bg-brand {
+  background-color: var(--color-primary);
+}
+.bg-brand:hover {
+  background-color: var(--color-primary-hover);
+}
+.text-brand {
+  color: var(--color-primary);
+}
+.bg-brand-soft {
+  background-color: var(--color-primary-soft);
+}
+.border-brand-soft {
+  border-color: var(--color-primary-border);
+}
+.text-ink {
+  color: var(--color-ink);
+}
+.text-ink-secondary {
+  color: var(--color-ink-secondary);
+}
+.text-ink-muted {
+  color: var(--color-ink-muted);
+}
+.bg-wa {
+  background-color: var(--color-wa);
+}
+.bg-wa:hover {
+  background-color: var(--color-wa-hover);
+}
+.bg-page {
+  background-color: var(--color-bg-page);
+}
+.bg-top-pick {
+  background: linear-gradient(90deg, var(--color-gold-start) 0%, var(--color-gold-end) 100%);
+  color: var(--color-gold-ink);
+}
+
+/* Subtle architectural skyline backdrop for hero */
+.hero-skyline-bg {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.78) 55%, rgba(255, 255, 255, 0.98) 100%),
+    url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=70');
+  background-size: cover;
+  background-position: center 35%;
+}
+
+/* Hide scrollbars cleanly for horizontal chip strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
